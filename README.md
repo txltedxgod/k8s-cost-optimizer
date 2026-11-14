@@ -11,6 +11,18 @@ Autonomous Kubernetes FinOps rightsizing daemon and resource waste optimizer. Co
 
 ---
 
+## 🎬 Feature Demo
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Kubernetes Cost Optimizer Feature Demo — Autonomous Kubernetes FinOps Rightsizing & Cost Optimization" width="840" />
+</p>
+<p align="center">
+  <sub><a href="assets/demo.mp4">Watch / Download 1080p60 MP4</a></sub>
+</p>
+
+---
+---
+
 ## 🏛️ Architecture & Dataflow
 
 ```mermaid
