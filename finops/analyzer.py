@@ -88,7 +88,7 @@ class CostAnalyzer:
             and (mem_actual_mb / mem_request_mb if mem_request_mb > 0 else 0) <= 0.10
         ):
             status = WorkloadHealthStatus.IDLE
-                risk_alerts.append("Workload is idle (<5% CPU, <10% Mem). Consider scaling replicas to 0 or consolidating.")
+            risk_alerts.append("Workload is idle (<5% CPU, <10% Mem). Consider scaling replicas to 0 or consolidating.")
 
         # Prioritized recommendation message formation
         if status == WorkloadHealthStatus.CRITICAL_OOM_RISK:
