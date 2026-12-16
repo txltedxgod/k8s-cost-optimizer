@@ -1,5 +1,7 @@
 # 💰 Kubernetes Cost Optimizer (FinOps Rightsizing Daemon)
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![CI](https://github.com/txltedxgod/k8s-cost-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/k8s-cost-optimizer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
