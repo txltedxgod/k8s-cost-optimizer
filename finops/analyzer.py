@@ -6,9 +6,8 @@ Detects over-provisioning (waste), under-provisioning (OOM/throttling risk), and
 from enum import Enum
 from typing import Any
 
-from optimizer.metrics import CostCalculator
-
 from finops.pricing import CloudProvider, PricingRate, get_pricing_rate
+from optimizer.metrics import CostCalculator
 
 
 class WorkloadHealthStatus(str, Enum):
