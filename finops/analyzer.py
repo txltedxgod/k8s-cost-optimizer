@@ -4,7 +4,8 @@ Detects over-provisioning (waste), under-provisioning (OOM/throttling risk), and
 """
 
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from finops.pricing import CloudProvider, PricingRate, get_pricing_rate
 from optimizer.metrics import CostCalculator
 
@@ -40,8 +41,8 @@ class CostAnalyzer:
         mem_request_mb: float,
         mem_actual_mb: float,
         provider: CloudProvider | str = CloudProvider.AWS,
-        buffer_ratio: Optional[float] = None,
-    ) -> Dict[str, Any]:
+        buffer_ratio: float | None = None,
+    ) -> dict[str, Any]:
         """
         Analyze an individual Kubernetes pod's utilization vs requests.
         Returns a detailed FinOps breakdown preserving backward compatibility.
@@ -67,7 +68,7 @@ class CostAnalyzer:
         spot_savings_usd = round(recommended_monthly_cost * (1.0 - rate.spot_discount_ratio), 2)
 
         # Risk assessment and health categorization
-        risk_alerts: List[str] = []
+        risk_alerts: list[str] = []
         status = WorkloadHealthStatus.OPTIMAL
 
         # Check for under-provisioning & OOM risks first
@@ -79,10 +80,14 @@ class CostAnalyzer:
             risk_alerts.append(f"CPU throttling detected: usage ({cpu_actual} cores) reached {round(cpu_actual / cpu_request * 100)}% of limit/request.")
 
         # Check for idle workloads
-        if status == WorkloadHealthStatus.OPTIMAL and cpu_request > 0:
-            if (cpu_actual / cpu_request) <= self.idle_cpu_threshold_ratio and (mem_actual_mb / mem_request_mb if mem_request_mb > 0 else 0) <= 0.10:
-                status = WorkloadHealthStatus.IDLE
-                risk_alerts.append("Workload is idle (<5% CPU, <10% Mem). Consider scaling replicas to 0 or consolidating.")
+        if (
+            status == WorkloadHealthStatus.OPTIMAL
+            and cpu_request > 0
+            and (cpu_actual / cpu_request) <= self.idle_cpu_threshold_ratio
+            and (mem_actual_mb / mem_request_mb if mem_request_mb > 0 else 0) <= 0.10
+        ):
+            status = WorkloadHealthStatus.IDLE
+            risk_alerts.append("Workload is idle (<5% CPU, <10% Mem). Consider scaling replicas to 0 or consolidating.")
 
         # Prioritized recommendation message formation
         if status == WorkloadHealthStatus.CRITICAL_OOM_RISK:
@@ -116,17 +121,17 @@ class CostAnalyzer:
 
     def analyze_fleet(
         self,
-        pods: List[Dict[str, Any]],
+        pods: list[dict[str, Any]],
         provider: CloudProvider | str = CloudProvider.AWS,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Aggregate fleet-level FinOps analysis for multiple pods or a full cluster.
         """
-        results: List[Dict[str, Any]] = []
+        results: list[dict[str, Any]] = []
         total_current_cost = 0.0
         total_projected_cost = 0.0
         total_savings = 0.0
-        status_counts: Dict[str, int] = {s.value: 0 for s in WorkloadHealthStatus}
+        status_counts: dict[str, int] = {s.value: 0 for s in WorkloadHealthStatus}
 
         for p in pods:
             res = self.analyze_pod(

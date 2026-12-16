@@ -1,6 +1,5 @@
-import pytest
 from finops.analyzer import CostAnalyzer, WorkloadHealthStatus
-from finops.pricing import CloudProvider, get_pricing_rate
+from finops.pricing import CloudProvider
 
 
 def test_cost_analysis():

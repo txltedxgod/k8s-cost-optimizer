@@ -4,7 +4,6 @@ Multi-cloud pricing models and cost calculation for Kubernetes resources.
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict
 
 
 class CloudProvider(str, Enum):
@@ -31,7 +30,7 @@ class PricingRate:
 
 
 # Standard On-Demand list rates (based on general-purpose compute tiers e.g. m6i / e2-standard / D-series)
-DEFAULT_PRICING_TABLE: Dict[CloudProvider, PricingRate] = {
+DEFAULT_PRICING_TABLE: dict[CloudProvider, PricingRate] = {
     CloudProvider.AWS: PricingRate(
         cpu_core_hourly=0.04048,
         mem_gb_hourly=0.004445,

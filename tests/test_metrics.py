@@ -1,6 +1,5 @@
-import pytest
-from optimizer.metrics import CostCalculator, MetricStats, calculate_percentile
 from finops.pricing import CloudProvider
+from optimizer.metrics import CostCalculator, MetricStats, calculate_percentile
 
 
 def test_calculate_percentile_empty():
