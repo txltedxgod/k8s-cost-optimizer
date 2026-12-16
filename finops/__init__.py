@@ -6,9 +6,9 @@ from finops.analyzer import CostAnalyzer, WorkloadHealthStatus
 from finops.pricing import CloudProvider, PricingRate, get_pricing_rate
 
 __all__ = [
-    "CostAnalyzer",
-    "WorkloadHealthStatus",
     "CloudProvider",
+    "CostAnalyzer",
     "PricingRate",
+    "WorkloadHealthStatus",
     "get_pricing_rate",
 ]

@@ -3,10 +3,11 @@ FinOps Resource Utilization & Cost Estimation Metrics.
 Calculates statistical percentiles (P50, P90, P95, P99) and financial metrics.
 """
 
-from dataclasses import dataclass
 import math
-from typing import Sequence
-from finops.pricing import CloudProvider, PricingRate, get_pricing_rate
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+from finops.pricing import CloudProvider, get_pricing_rate
 
 
 def calculate_percentile(values: Sequence[float], percentile: float) -> float:
